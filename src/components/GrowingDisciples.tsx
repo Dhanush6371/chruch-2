@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import SectionTitle from './SectionTitle';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useRef } from 'react';
@@ -17,43 +17,70 @@ interface DarkCardProps {
 }
 
 function DiscImageCard({ image, title, link }: ImageCardProps) {
-  const content = (
-    <div className="relative overflow-hidden rounded-md cursor-pointer group aspect-video min-w-[calc(33.333%-0.5rem)] md:min-w-[calc(33.333%-0.5rem)]">
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    if (link) {
+      navigate(link);
+    }
+  };
+
+  return (
+    <div
+      onClick={handleClick}
+      className={`relative overflow-hidden rounded-md group aspect-video flex-shrink-0 snap-start
+        w-[85vw] 
+        sm:w-[calc(50%-0.375rem)] 
+        md:w-[calc(33.333%-0.5rem)] 
+        ${link ? 'cursor-pointer' : 'cursor-default'}`}
+    >
       <img
         src={image}
         alt={title}
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 p-4">
-        <p className="text-white font-condensed font-black text-lg sm:text-xl uppercase leading-tight">
+      <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
+        <p className="text-white font-condensed font-black text-sm sm:text-base md:text-lg uppercase leading-tight">
           {title}
         </p>
       </div>
     </div>
   );
-
-  return link ? <Link to={link}>{content}</Link> : content;
 }
 
 function DarkCard({ title, subtitle, accent, link }: DarkCardProps) {
-  const content = (
-    <div className="relative overflow-hidden rounded-md cursor-pointer group aspect-video min-w-[calc(33.333%-0.5rem)] md:min-w-[calc(33.333%-0.5rem)] bg-gray-900 flex flex-col items-center justify-center p-4 hover:bg-gray-800 transition-colors">
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    if (link) {
+      navigate(link);
+    }
+  };
+
+  return (
+    <div
+      onClick={handleClick}
+      className={`relative overflow-hidden rounded-md group aspect-video flex-shrink-0 snap-start
+        w-[85vw] 
+        sm:w-[calc(50%-0.375rem)] 
+        md:w-[calc(33.333%-0.5rem)] 
+        bg-gray-900 flex flex-col items-center justify-center p-4 hover:bg-gray-800 transition-colors
+        ${link ? 'cursor-pointer' : 'cursor-default'}`}
+    >
       {accent && (
         <p className="text-gray-400 font-condensed text-xs uppercase tracking-widest mb-1">
           {accent}
         </p>
       )}
-      <p className="text-white font-condensed font-black text-2xl sm:text-3xl uppercase text-center leading-none">
+      <p className="text-white font-condensed font-black text-xl sm:text-2xl md:text-3xl uppercase text-center leading-none">
         {title}
       </p>
-      <p className="text-gray-300 font-condensed text-xs uppercase tracking-wide text-center mt-2 leading-tight">
+      <p className="text-gray-300 font-condensed text-xs sm:text-sm uppercase tracking-wide text-center mt-2 leading-tight">
         {subtitle}
       </p>
     </div>
   );
-
-  return link ? <Link to={link}>{content}</Link> : content;
 }
 
 export default function GrowingDisciples() {
@@ -72,25 +99,34 @@ export default function GrowingDisciples() {
   return (
     <section className="max-w-5xl mx-auto px-4 py-8">
       <SectionTitle title="Growing Disciples" />
-      <div className="relative group">
+      <div className="relative group/section">
+        {/* Left Arrow - Hidden on mobile */}
         <button
           onClick={() => scroll('left')}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-black/70 hover:bg-black/90 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+          className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-black/70 hover:bg-black/90 text-white p-2 rounded-full opacity-0 group-hover/section:opacity-100 transition-opacity"
           aria-label="Scroll left"
         >
           <ChevronLeft size={24} />
         </button>
+
+        {/* Right Arrow - Hidden on mobile */}
         <button
           onClick={() => scroll('right')}
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-black/70 hover:bg-black/90 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+          className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-black/70 hover:bg-black/90 text-white p-2 rounded-full opacity-0 group-hover/section:opacity-100 transition-opacity"
           aria-label="Scroll right"
         >
           <ChevronRight size={24} />
         </button>
+
+        {/* Scrollable Container */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-3 overflow-x-auto scrollbar-hide scroll-smooth"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          className="flex gap-2 sm:gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory"
+          style={{
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
+            WebkitOverflowScrolling: 'touch'
+          }}
         >
           <DiscImageCard
             image="/image copy.png"

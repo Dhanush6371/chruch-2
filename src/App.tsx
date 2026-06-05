@@ -1,14 +1,22 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import ScrollToTop from './components/ScrollToTop';
 import HomePage from './pages/HomePage';
-import ExploringFaith from './pages/ExploringFaith';
+import ExploringFaithPage from './pages/ExploringFaithPage';
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/exploring-faith" element={<ExploringFaith />} />
-      </Routes>
+      <ScrollToTop />
+      <div className="font-body bg-white min-h-screen">
+        <Header />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/exploring-faith" element={<ExploringFaithPage />} />
+        </Routes>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
