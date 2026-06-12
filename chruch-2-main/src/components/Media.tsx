@@ -125,14 +125,6 @@ export default function Media() {
                     ))}
                 </div>
             </div>
-            <div className="text-center mt-6">
-                <Link
-                    to="/media"
-                    className="inline-block bg-gray-900 text-white px-6 py-3 rounded-md font-condensed font-bold uppercase hover:bg-gray-800 transition-colors"
-                >
-                    View All Resources
-                </Link>
-            </div>
         </section>
     );
 }

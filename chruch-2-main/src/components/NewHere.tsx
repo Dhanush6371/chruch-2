@@ -117,14 +117,6 @@ export default function NewHere() {
           ))}
         </div>
       </div>
-      <div className="text-center mt-6">
-        <Link
-          to="/im-new-here"
-          className="inline-block bg-gray-900 text-white px-6 py-3 rounded-md font-condensed font-bold uppercase hover:bg-gray-800 transition-colors"
-        >
-          View All Resources
-        </Link>
-      </div>
     </section>
   );
 }

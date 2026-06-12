@@ -47,12 +47,12 @@ export default function UpcomingEvents() {
           </div>
         </div>
 
-        {/* Stay Up To Date Card */}
+        {/* Stay Connected Card */}
         <div className="rounded-md bg-[#d97b60] text-white p-6 flex flex-col gap-3 min-h-[280px]">
           <h3 className="font-condensed font-black text-3xl uppercase leading-tight tracking-wide">
-            Stay Up
+            Stay
             <br />
-            To Date
+            Connected
           </h3>
 
           <p className="text-sm leading-relaxed text-white/90">

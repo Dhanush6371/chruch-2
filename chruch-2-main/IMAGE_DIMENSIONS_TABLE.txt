@@ -39,7 +39,7 @@ DETAILS:
 Events Section:
 - 2 cards side by side
 - Left: Event card with background image (600 x 400 pixels, 3:2 ratio)
-- Right: "Stay Up To Date" card (solid color, no image needed)
+- Right: "Stay Connected" card (solid color, no image needed)
 
 Internal Pages (e.g., "Exploring Faith"):
 - Page header image: 1600 x 900 pixels (16:9 ratio)
